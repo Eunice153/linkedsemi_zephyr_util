@@ -1,0 +1,8 @@
+zephyr_include_directories_ifdef(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_CMD_FLASH_HELPER ${ZEPHYR_CURRENT_MODULE_DIR}/include)
+
+zephyr_library_include_directories_ifdef(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_CMD_FLASH_HELPER ${ZEPHYR_CURRENT_MODULE_DIR}/include)
+
+zephyr_library_sources_ifdef(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_CMD_REBOOT ${ZEPHYR_CURRENT_MODULE_DIR}/src/reboot.c)
+zephyr_library_sources_ifdef(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_CMD_FLASH_HELPER ${ZEPHYR_CURRENT_MODULE_DIR}/src/flash_helper.c)
+zephyr_library_sources_ifdef(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_CMD_FLASHCP ${ZEPHYR_CURRENT_MODULE_DIR}/src/flashcp.c)
+zephyr_library_sources_ifdef(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_CMD_FLASHCHECKSUM ${ZEPHYR_CURRENT_MODULE_DIR}/src/flashchecksum.c)
