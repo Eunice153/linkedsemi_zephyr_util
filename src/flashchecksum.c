@@ -54,13 +54,13 @@ static int cmd_flashchecksum(const struct shell *sh, size_t argc, char **argv)
         return -EINVAL;
     }
 
-    uint8_t *buf = (uint8_t *)malloc(CONFIG_LARGE_BUFFER_SIZE);
+    uint8_t *buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == buf) {
         printf("malloc fail");
         return -ENOSPC;
     }
 
-    ret = flashchecksum(flash_dev_name_str, offset, size, buf, CONFIG_LARGE_BUFFER_SIZE, &sum);
+    ret = flashchecksum(flash_dev_name_str, offset, size, buf, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE, &sum);
 
     free(buf);
 

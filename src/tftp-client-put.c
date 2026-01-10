@@ -323,20 +323,20 @@ static int cmd_tftp_put_flashcp(const struct shell *shell_ctx,
 		return -ENODEV;
 	}
 
-	data_arr = (uint8_t *)malloc(CONFIG_LARGE_BUFFER_SIZE);
+	data_arr = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
 	if (NULL == data_arr) {
 		shell_error(shell_ctx, "no ram");
 		return -ENOSPC;
 	}
 	shell_print(shell_ctx, "TFTP client: flashcp %s %08x %08x %s", flash_dev_name_str, offset, size, file_name_str);
 	
-	int read_size = size > CONFIG_LARGE_BUFFER_SIZE ? CONFIG_LARGE_BUFFER_SIZE : size;
+	int read_size = size > CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE ? CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE : size;
 	ret = flash_read(g_flash_dev, offset, (void *)data_arr, read_size);
 	__ASSERT_NO_MSG(0 == ret);
 	/* Get file1.bin in octet mode */
 	// ret = tftp_put(&client, "file1.bin", "octet");
 	ret = tftp_put_flashcp(&client, file_name_str, "octet",
-			data_arr, CONFIG_LARGE_BUFFER_SIZE,
+			data_arr, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE,
 			g_flash_dev, offset, size);
 	if (ret < 0) {
 		shell_print(shell_ctx, "Error while putting file (%d)", ret);
@@ -394,7 +394,7 @@ static int cmd_tftp_put_cp(const struct shell *shell_ctx,
 	// 	__ASSERT_NO_MSG(0);
 	// }
 
-	// data_arr = (uint8_t *)malloc(CONFIG_LARGE_BUFFER_SIZE);
+	// data_arr = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
 	// if (NULL == data_arr) {
 	// 	shell_error(shell_ctx, "no ram");
 	// 	return -ENOSPC;
@@ -431,7 +431,7 @@ static int cmd_tftp_put_cp(const struct shell *shell_ctx,
 	
 	// while(1) {
 	// 	data_arr[0] += sizeof(data_arr[0]);
-	// 	ret = fs_read(g_file, data_arr, CONFIG_LARGE_BUFFER_SIZE);
+	// 	ret = fs_read(g_file, data_arr, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
 	// 	if (ret < 0) {
 	// 		shell_print(shell_ctx, "FAIL: read %s: [rd:%d]", dest_file_name_str, ret);
 	// 		__ASSERT_NO_MSG(0);

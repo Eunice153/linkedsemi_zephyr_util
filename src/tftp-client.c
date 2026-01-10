@@ -47,7 +47,7 @@ static void tftp_event_callback(const struct tftp_evt *evt)
         // LOG_HEXDUMP_INF(evt->param.data.data_ptr,
         //         evt->param.data.len,
         //         "Received data: ");
-        if ((g_buf_index + evt->param.data.len) > CONFIG_LARGE_BUFFER_SIZE) {
+        if ((g_buf_index + evt->param.data.len) > CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE) {
             if (TFTPC_GET_FLASHCP == g_op) {
                 for (uint32_t i = 0; i < g_buf_index; i++) {
                     g_buf_checksum += g_buf[i];
@@ -65,7 +65,7 @@ static void tftp_event_callback(const struct tftp_evt *evt)
             } else {
                 printf("file size[0x%08x] should be less than %#x\n",
                        g_buf_index + evt->param.data.len,
-                       CONFIG_LARGE_BUFFER_SIZE);
+                       CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
                 break;
             }
             g_buf_index = 0;
@@ -73,7 +73,7 @@ static void tftp_event_callback(const struct tftp_evt *evt)
         memcpy(g_buf + g_buf_index, evt->param.data.data_ptr, evt->param.data.len);
         g_buf_index += evt->param.data.len;
         g_buf_index_total += evt->param.data.len;
-        if ((g_buf_index_total - g_buf_old) >= CONFIG_LARGE_BUFFER_SIZE) {
+        if ((g_buf_index_total - g_buf_old) >= CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE) {
             printf("%u(KB)\n", g_buf_index_total >> 10);
             g_buf_old = g_buf_index_total;
         }
@@ -109,7 +109,7 @@ static int cmd_tftp_get_flashcp(const struct shell *sh, size_t argc, char **argv
         goto error_exit;
     }
 
-    g_buf = (uint8_t *)malloc(CONFIG_LARGE_BUFFER_SIZE);
+    g_buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == g_buf) {
         printf("malloc fail");
         goto error_exit;
@@ -136,7 +136,7 @@ static int cmd_tftp_get_flashcp(const struct shell *sh, size_t argc, char **argv
     }
 
     printf("verify\n");
-    flash_checksum_helper(g_flash_dev, offset, g_buf_index_total, g_buf, CONFIG_LARGE_BUFFER_SIZE, &g_readback_checksum);
+    flash_checksum_helper(g_flash_dev, offset, g_buf_index_total, g_buf, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE, &g_readback_checksum);
 
     printf("TFTP client get done\n");
     printf("TFTP client get done: buffer: %p\n", g_buf);
@@ -182,7 +182,7 @@ static int cmd_tftp_get_cp(const struct shell *sh, size_t argc, char **argv)
 
     g_op = TFTPC_GET_CP;
 
-    g_buf = (uint8_t *)malloc(CONFIG_LARGE_BUFFER_SIZE);
+    g_buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == g_buf) {
         printf("malloc fail");
         goto error_exit;
@@ -230,7 +230,7 @@ static int cmd_tftp_get_cp(const struct shell *sh, size_t argc, char **argv)
     }
 
     while (1) {
-        ret = fs_read(g_file, g_buf, CONFIG_LARGE_BUFFER_SIZE);
+        ret = fs_read(g_file, g_buf, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
         if (ret < 0) {
             printf("FAIL: read %s: [rd:%d]\n", dest_file_name_str, ret);
             goto error_exit;
@@ -333,7 +333,7 @@ static int cmd_tftp_get(const struct shell *sh,
 
     g_op = TFTPC_NORMAL;
 
-    g_buf = (uint8_t *)malloc(CONFIG_LARGE_BUFFER_SIZE);
+    g_buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == g_buf) {
         printf("malloc fail");
         goto error_exit;

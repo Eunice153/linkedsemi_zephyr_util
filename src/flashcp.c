@@ -65,7 +65,7 @@ int flashcp(const char *flash_dev_name_str,
     }
 
     while (1) {
-        ret = fs_read(&file, buf, CONFIG_LARGE_BUFFER_SIZE);
+        ret = fs_read(&file, buf, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
         if (ret < 0) {
             printf("FAIL: read %s: [rd:%d]", file_name_str, ret);
             goto error_exit;
@@ -88,7 +88,7 @@ int flashcp(const char *flash_dev_name_str,
     }
 
     printf("verify\n");
-    flash_checksum_helper(flash_dev, offset, buf_index_total, buf, CONFIG_LARGE_BUFFER_SIZE, &readback_checksum);
+    flash_checksum_helper(flash_dev, offset, buf_index_total, buf, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE, &readback_checksum);
 
     printf("checksum(hex): %#x\n", buf_checksum);
     printf("checksum(dec): %u\n", buf_checksum);
@@ -118,12 +118,12 @@ static int cmd_flashcp(const struct shell *sh, size_t argc, char **argv)
     const char *flash_offset_str = argv[3];
 
     uint32_t offset = strtoul(flash_offset_str, NULL, 16);
-    uint8_t *buf = (uint8_t *)malloc(CONFIG_LARGE_BUFFER_SIZE);
+    uint8_t *buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == buf) {
         printf("malloc fail");
         return -ENOSPC;
     }
-    ret = flashcp(flash_dev_name_str, offset, file_name_str, buf, CONFIG_LARGE_BUFFER_SIZE);
+    ret = flashcp(flash_dev_name_str, offset, file_name_str, buf, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
 
     free(buf);
 
