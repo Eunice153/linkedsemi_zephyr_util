@@ -16,6 +16,8 @@ LOG_MODULE_REGISTER(tftp_client_tool, CONFIG_KERNEL_LOG_LEVEL);
 #include <zephyr/fs/fs.h>
 #include "flash_helper.h"
 
+#define CACHE_BUF_ALIGNMENT COND_CODE_1(CONFIG_DCACHE, (CONFIG_DCACHE_LINE_SIZE), (4))
+
 static struct tftpc g_client;
 static uint8_t *g_buf;
 static int32_t g_buf_index;
@@ -109,7 +111,7 @@ static int cmd_tftp_get_flashcp(const struct shell *sh, size_t argc, char **argv
         goto error_exit;
     }
 
-    g_buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
+    g_buf = (uint8_t *)aligned_alloc(CACHE_BUF_ALIGNMENT, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == g_buf) {
         printf("malloc fail");
         goto error_exit;
@@ -182,7 +184,7 @@ static int cmd_tftp_get_cp(const struct shell *sh, size_t argc, char **argv)
 
     g_op = TFTPC_GET_CP;
 
-    g_buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
+    g_buf = (uint8_t *)aligned_alloc(CACHE_BUF_ALIGNMENT, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == g_buf) {
         printf("malloc fail");
         goto error_exit;
@@ -333,7 +335,7 @@ static int cmd_tftp_get(const struct shell *sh,
 
     g_op = TFTPC_NORMAL;
 
-    g_buf = (uint8_t *)malloc(CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
+    g_buf = (uint8_t *)aligned_alloc(CACHE_BUF_ALIGNMENT, CONFIG_LINKEDSEMI_ZEPHYR_UTIL_LARGE_BUFFER_SIZE);
     if (NULL == g_buf) {
         printf("malloc fail");
         goto error_exit;
